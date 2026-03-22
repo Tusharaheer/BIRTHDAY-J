@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      padding: 20px;
+    }
+
+    .container {
+      z-index: 2;
+      max-width: 760px;
+      width: 100%;
+      padding: 35px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 25px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 0 25px rgba(255, 105, 180, 0.6),
+        0 8px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      animation: glow 2s infinite alternate;
+    }
+
+    p {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .btn,
+    .choice-btn {
+      background: white;
+      color: #ff4f81;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      margin: 8px;
+    }
+
+    .btn:hover,
+    .choice-btn:hover {
+      transform: scale(1.07);
+      background: #ffe4ec;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #feedback {
+      margin-top: 12px;
+      font-size: 1rem;
+      min-height: 24px;
+    }
+
+    .question-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .choices {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    /* 🍮 FINAL SECTION */
+    .final-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .gulab-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+    }
+
+    .final-text {
+      max-width: 300px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    /* floating */
+    .floating {
+      position: absolute;
+      bottom: -40px;
+      font-size: 25px;
+      animation: floatUp linear forwards;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff7eb3; }
+      to { text-shadow: 0 0 20px #fff, 0 0 35px #ff4f81; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Happy Birthday 💖</h1>
+
+    <!-- intro -->
+    <p id="introText">
+      Today is all about you.
+      You make my life brighter, happier, and so much more beautiful just by being in it.
+      I’m so lucky to have you.
+    </p>
+
+    <!-- step 1 -->
+    <div id="firstStep">
+      <button class="btn" onclick="openQuestion()">Click to Unlock Surprise 🎁</button>
+    </div>
+
+    <!-- question -->
+    <div id="questionSection" class="question-box hidden">
+      <p><strong>Answer this to unlock your surprise 🎤</strong></p>
+      <p style="font-size: 1rem;">
+        Finish the lyric:<br>
+        “How you upset that I cut you off when you basically handed the ______ to me?”
+      </p>
+
+      <div class="choices">
+        <button class="choice-btn" onclick="checkAnswer('knife')">Knife</button>
+        <button class="choice-btn" onclick="checkAnswer('scissors')">Scissors</button>
+        <button class="choice-btn" onclick="checkAnswer('blade')">Blade</button>
+        <button class="choice-btn" onclick="checkAnswer('keys')">Keys</button>
+      </div>
+
+      <p id="feedback"></p>
+    </div>
+
+    <!-- final -->
+    <div class="hidden-message" id="msg">
+      <div class="final-content">
+        <img src="gulab.jpg" class="gulab-img">
+
+        <div class="final-text">
+          <p>
+            
+
+            I just want you to know how much I appreciate you.<br>
+            You make everything better just by being there.<br><br>
+
+            I hope I get to be with you for a long time.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function openQuestion() {
+      document.getElementById("firstStep").style.display = "none";
+      document.getElementById("questionSection").style.display = "block";
+      document.getElementById("introText").style.display = "none";
+    }
+
+    function checkAnswer(answer) {
+      const feedback = document.getElementById("feedback");
+
+      if (answer === "scissors") {
+        feedback.innerHTML = "Correct 🎉 Unlocking your surprise...";
+        setTimeout(showMessage, 700);
+      } else {
+        feedback.innerHTML = "Not quite 😭 try again 💖";
+      }
+    }
+
+    function showMessage() {
+      document.getElementById("questionSection").style.display = "none";
+      document.getElementById("msg").style.display = "block";
+
+      const cow = document.createElement("div");
+      cow.innerHTML = "🐮";
+      cow.style.position = "fixed";
+      cow.style.fontSize = "70px";
+      cow.style.top = "45%";
+      cow.style.left = "40%";
+      cow.style.transform = "scale(0)";
+      cow.style.transition = "0.5s";
+
+      const cat = document.createElement("div");
+      cat.innerHTML = "🐱";
+      cat.style.position = "fixed";
+      cat.style.fontSize = "70px";
+      cat.style.top = "55%";
+      cat.style.left = "60%";
+      cat.style.transform = "scale(0)";
+      cat.style.transition = "0.5s";
+
+      document.body.appendChild(cow);
+      document.body.appendChild(cat);
+
+      setTimeout(() => {
+        cow.style.transform = "scale(1)";
+        cat.style.transform = "scale(1)";
+      }, 50);
+
+      setTimeout(() => {
+        cow.style.transform = "scale(0)";
+        cat.style.transform = "scale(0)";
+        setTimeout(() => {
+          cow.remove();
+          cat.remove();
+        }, 500);
+      }, 2500);
+    }
+
+    const elements = ["🌷","❤️","🌷","❤️","🐮","🐱"];
+
+    function createFloating() {
+      const el = document.createElement("div");
+      el.classList.add("floating");
+      el.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+      el.style.left = Math.random() * window.innerWidth + "px";
+      el.style.fontSize = (Math.random() * 20 + 20) + "px";
+      el.style.animationDuration = (Math.random() * 4 + 5) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 9000);
+    }
+
+    setInterval(createFloating, 250);
+  </script>
+
+</body>
+</html>
